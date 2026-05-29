@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabi Menezes Co. — Gestão Comercial para Clínicas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:   #F7F2EA;
+    --warm:    #EDE5D4;
+    --sand:    #D4C4A8;
+    --gold:    #B8965A;
+    --gold2:   #8C6F3E;
+    --black:   #0E0D0B;
+    --charcoal:#2A2520;
+    --muted:   #7A6E62;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* HERO */
+  .hero {
+    width: 100%;
+    max-width: 480px;
+    padding: 64px 32px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(ellipse at center, rgba(184,150,90,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.01em;
+    line-height: 1;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .logo em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .logo-sub {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.25);
+    margin-bottom: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 32px;
+  }
+
+  .tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var(--cream);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tagline em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(247,242,234,0.5);
+    max-width: 320px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SERVICES */
+  .services {
+    width: 100%;
+    max-width: 480px;
+    padding: 0 24px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .service-card {
+    background: rgba(247,242,234,0.04);
+    border: 1px solid rgba(184,150,90,0.15);
+    padding: 24px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(184,150,90,0.4);
+    background: rgba(184,150,90,0.05);
+  }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: rgba(184,150,90,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+  }
+
+  .service-body {}
+
+  .service-title {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    margin-bottom: 6px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* FOR WHOM */
+  .for-whom {
+    width: 100%;
+    max-width: 480px;
+    padding: 0 24px 40px;
+  }
+
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(184,150,90,0.2);
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    border: 1px solid rgba(122,110,98,0.3);
+    padding: 6px 14px;
+  }
+
+  /* CTA */
+  .cta-section {
+    width: 100%;
+    max-width: 480px;
+    padding: 0 24px 24px;
+  }
+
+  .cta-btn {
+    display: block;
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    text-decoration: none;
+    text-align: center;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 20px 24px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .cta-btn:hover {
+    background: #c9a76a;
+  }
+
+  .cta-btn:active {
+    transform: scale(0.99);
+  }
+
+  .cta-sub {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    color: rgba(247,242,234,0.2);
+    margin-top: 12px;
+    text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  .footer {
+    width: 100%;
+    max-width: 480px;
+    padding: 32px 24px 48px;
+    border-top: 1px solid rgba(184,150,90,0.1);
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: rgba(247,242,234,0.2);
+  }
+
+  .footer-brand em {
+    font-style: italic;
+    color: rgba(184,150,90,0.4);
+  }
+
+  .footer-handle {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(247,242,234,0.15);
+  }
+
+  /* FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero        { animation: fadeUp 0.6s ease both; }
+  .services    { animation: fadeUp 0.6s ease 0.1s both; }
+  .for-whom    { animation: fadeUp 0.6s ease 0.2s both; }
+  .cta-section { animation: fadeUp 0.6s ease 0.3s both; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Gestão Comercial · Clínicas Premium</div>
+  <div class="logo">Gabi Menezes <em>Co.</em></div>
+  <div class="logo-sub">@gabimenezes.co</div>
+  <div class="divider"></div>
+  <div class="tagline">Do lead ao paciente<br><em>sentado na cadeira.</em></div>
+  <p class="hero-desc">Sua clínica investe em tráfego. Eu faço o lead virar paciente agendado e confirmado.</p>
+</div>
+
+<div class="services">
+  <div class="service-card">
+    <div class="service-num">1</div>
+    <div class="service-body">
+      <div class="service-title">Conversão de leads no WhatsApp</div>
+      <div class="service-desc">Resposta rápida, conexão e qualificação para clínicas de odonto e estética premium.</div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-num">2</div>
+    <div class="service-body">
+      <div class="service-title">Redução de faltas e cancelamentos</div>
+      <div class="service-desc">Sinal, confirmação estratégica e gestão de reagendamento para aumentar o comparecimento.</div>
+    </div>
+  </div>
+  <div class="service-card">
+    <div class="service-num">3</div>
+    <div class="service-body">
+      <div class="service-title">Recuperação de leads perdidos</div>
+      <div class="service-desc">Follow-up estruturado para reativar quem sumiu e não agendou.</div>
+    </div>
+  </div>
+</div>
+
+<div class="for-whom">
+  <div class="section-label">Para quem é</div>
+  <div class="tags">
+    <span class="tag">Odontologia</span>
+    <span class="tag">Facetas</span>
+    <span class="tag">Implantes</span>
+    <span class="tag">Harmonização facial</span>
+    <span class="tag">Botox</span>
+    <span class="tag">Bioestimulador</span>
+    <span class="tag">Estética premium</span>
+  </div>
+</div>
+
+<div class="cta-section">
+  <a class="cta-btn" href="https://wa.me/5519984246338?text=Ol%C3%A1%2C%20Gabi!%20Vi%20seu%20perfil%20e%20quero%20saber%20como%20voc%C3%AA%20pode%20ajudar%20minha%20cl%C3%ADnica.">
+    Falar com a Gabi no WhatsApp →
+  </a>
+  <div class="cta-sub">Resposta rápida · Sem compromisso</div>
+</div>
+
+<div class="footer">
+  <div class="footer-brand">Gabi Menezes <em>Co.</em></div>
+  <div class="footer-handle">@gabimenezes.co</div>
+</div>
+
+</body>
+</html>
